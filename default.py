@@ -190,7 +190,7 @@ class Default(AbstractCircuit):
         # Potential qubit loss on each qubit, qubit -> list of loss
         self._loss_handlers: dict[int, list[OperationId]] = defaultdict(list)
 
-        # Gates, measurements, detector, obersvable, loss, and Pauli errors in the circuit
+        # Gates, measurements, detector, observable, loss, and Pauli errors in the circuit
         self._master_circuit: Circuit_repr = []
 
         # Qubit mapping to support physical swap
@@ -227,7 +227,7 @@ class Default(AbstractCircuit):
         self._all_potential_losses.append(handler)
 
     def tick(self):
-        self._master_circuit.append(Gate("Tick", None))
+        self._master_circuit.append(Gate("TICK", None))
 
     def gate(self, name: str, targets: list[int]):
         # Make sure it's not a measurement
